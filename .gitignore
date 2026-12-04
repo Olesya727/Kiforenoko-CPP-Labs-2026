@@ -50,3 +50,12 @@
 .ionide
 
 # End of https://www.toptal.com/developers/gitignore/api/c++,visualstudiocode
+
+# VS Code project files (launch/tasks/settings are part of the lab setup)
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/tasks.json
+
+# CMake build directory
+build/

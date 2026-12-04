@@ -1,8 +1,9 @@
-#include "lab3.h"
 #include <clocale>
+
+#include "lab4.h"
 
 int main() {
     std::setlocale(LC_ALL, "Russian");
-    lab3::runApplication();
+    lab4::runApplication();
     return 0;
 }

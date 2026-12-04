@@ -1,9 +1,0 @@
-#include "lab4.h"
-#include <windows.h>
-
-int main() {
-    SetConsoleOutputCP(1251);
-    SetConsoleCP(1251);
-    lab4::runApplication();
-    return 0;
-}
