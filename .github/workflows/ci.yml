@@ -12,14 +12,16 @@ jobs:
 
   clang-format:
     runs-on: ubuntu-latest
-    container: ghcr.io/cpp-linter/clang-tools:18
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y clang-format
+      - run: clang-format --version
       - run: clang-format --dry-run -Werror lab_1/main.cpp lab_3/*.cpp lab_3/*.h lab_4/*.cpp lab_4/*.h
 
   clang-tidy:
     runs-on: ubuntu-latest
-    container: ghcr.io/cpp-linter/clang-tools:18
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y clang-tidy
+      - run: clang-tidy --version
       - run: clang-tidy lab_1/main.cpp lab_3/main.cpp lab_3/lab3.cpp lab_4/main.cpp lab_4/lab4.cpp
