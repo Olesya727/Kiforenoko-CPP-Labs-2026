@@ -63,9 +63,9 @@ void bubSort(int* a, std::size_t n, bool asc, std::size_t& comparisons, std::siz
 }
 
 void table(const std::string& label, std::size_t selComp, std::size_t selSwap, std::size_t bubComp, std::size_t bubSwap) {
+    // Отступы в заголовке заданы вручную: std::setw считает байты, а кириллица в UTF-8 занимает по два байта.
     std::cout << label << "\n"
-              << std::left << std::setw(TABLE_WIDTH) << "Method" << std::setw(COLUMN_WIDTH) << "Comparisons" << std::setw(COLUMN_WIDTH) << "Swaps"
-              << "\n"
+              << std::left << "Метод             Сравнений     Перестановок\n"
               << std::string(LINE_WIDTH, '-') << "\n"
               << std::setw(TABLE_WIDTH) << "Selection Sort" << std::setw(COLUMN_WIDTH) << selComp << std::setw(COLUMN_WIDTH) << selSwap << "\n"
               << std::setw(TABLE_WIDTH) << "Bubble Sort" << std::setw(COLUMN_WIDTH) << bubComp << std::setw(COLUMN_WIDTH) << bubSwap << "\n\n";
@@ -118,8 +118,8 @@ namespace lab4 {
 }
 
 void runApplication() {
-    bool running = true;
-    while (running) {
+    bool r = true;
+    while (r) {
         switch (showMenu()) {
             case Task::StaticArray:
                 taskStaticArray();
@@ -128,7 +128,7 @@ void runApplication() {
                 taskDynamicArray();
                 break;
             case Task::Exit:
-                running = false;
+                r = false;
                 std::cout << "Выход.\n";
                 break;
             default:
